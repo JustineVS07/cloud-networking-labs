@@ -2,7 +2,7 @@
 
 **English** | [Español](es/README.md)
 
-Labs I build, test and document on my way from network engineer to cloud engineer. Each one explains what was built, why, what failed and how to delete it.
+Cloud and networking architectures I build, test and document.
 
 ## Google Cloud
 
