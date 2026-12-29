@@ -23,6 +23,8 @@ A public website served by two VMs with no public IP. It keeps working if a serv
 
 ## Console walkthrough
 
+The screenshots come from a later run with `deploy.sh`, so some resource names differ from the text.
+
 The order is network → security → data and identity → servers → entry point. The startup script runs when the VM is born, so the NAT, the bucket and the permission must already exist.
 
 ### 1. VPC and subnet
@@ -35,12 +37,16 @@ VPC network > VPC networks > Create VPC network.
 
 When a public NAT covers the subnet, Google enables Private Google Access automatically. Without NAT, it must be enabled by hand.
 
+![Subnet](images/step-1-subnet.png)
+
 ### 2. Cloud NAT
 
 Network services > Cloud NAT > Create.
 
 - Type **Public**, network `vpc-tienda`, region `us-east1`
 - Create a new Cloud Router there
+
+![Cloud NAT gateway](images/step-2-nat.png)
 
 ### 3. Firewall
 
@@ -50,6 +56,8 @@ VPC network > Firewall > Create firewall rule. Both rules: network `vpc-tienda`,
 | --- | --- | --- |
 | SSH from IAP | `35.235.240.0/20` | TCP 22 |
 | HTTP from the LB and health checks | `130.211.0.0/22` and `35.191.0.0/16` | TCP 80 |
+
+![Firewall rules](images/step-3-firewall.png)
 
 ### 4. Bucket
 
@@ -67,6 +75,8 @@ Cloud Storage > Buckets > Create, in `us-east1`.
 
 1. IAM & Admin > Service Accounts > Create, with **no role** at project level.
 2. In the bucket: Permissions > Grant access, with the account email and the **Storage Object Viewer** role.
+
+![Bucket permissions](images/step-5-bucket-permissions.png)
 
 ### 6. Instance template
 
@@ -97,6 +107,10 @@ Compute Engine > Instance groups > New managed instance group (stateless).
 
 Before moving on, SSH into a VM and test `curl localhost`.
 
+![VMs with no external IP](images/step-7-vms.png)
+
+![Group with autohealing](images/step-7-mig-autohealing.png)
+
 ### 8. Load balancer
 
 Network services > Load balancing > Application Load Balancer, public and global.
@@ -108,9 +122,11 @@ Network services > Load balancing > Application Load Balancer, public and global
 
 The status can take several minutes to turn healthy.
 
+![Load balancer with 2 of 2 healthy](images/step-8-load-balancer.png)
+
 ## The same with the CLI
 
-Run in Cloud Shell, block by block. If the session closes, set the variables again. These commands are the equivalent of the console steps and have not been run end to end yet.
+Run in Cloud Shell, block by block. If the session closes, set the variables again. These are the same commands as in `deploy.sh`, which was tested on Google Cloud.
 
 ### Variables and APIs
 

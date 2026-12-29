@@ -34,7 +34,13 @@ bash destroy.sh
 
 ## Tests performed
 
-The lab was built from the web console; the scripts are its CLI equivalent.
+The lab was first built from the web console, then rebuilt with `deploy.sh`.
+
+Traffic is shared between both VMs:
+
+![Requests answered by both VMs](images/05-balancing.png)
+
+Both failures were triggered on the console build:
 
 | Failure triggered | Result |
 |---|---|

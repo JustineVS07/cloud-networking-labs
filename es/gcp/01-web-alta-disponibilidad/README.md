@@ -34,7 +34,13 @@ bash destroy.sh
 
 ## Pruebas realizadas
 
-La práctica se montó desde la consola web; los scripts son su equivalente por CLI.
+La práctica se montó primero desde la consola web y luego se repitió con `deploy.sh`.
+
+El tráfico se reparte entre las dos VMs:
+
+![Peticiones respondidas por las dos VMs](../../../gcp/01-highly-available-web/images/05-balancing.png)
+
+Las dos fallas se provocaron en el montaje por consola:
 
 | Falla provocada | Resultado |
 |---|---|

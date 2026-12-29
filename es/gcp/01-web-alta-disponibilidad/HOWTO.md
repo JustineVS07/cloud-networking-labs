@@ -23,6 +23,8 @@ Una web pública servida por dos VMs sin IP pública. Sigue funcionando si se ca
 
 ## Paso a paso por GUI
 
+Las capturas son de una ejecución posterior con `deploy.sh`, así que algunos nombres cambian respecto al texto.
+
 El orden es red → seguridad → datos e identidad → servidores → entrada. El script corre cuando nace la VM, así que el NAT, el bucket y el permiso deben existir antes.
 
 ### 1. VPC y subnet
@@ -35,12 +37,16 @@ VPC network > VPC networks > Create VPC network.
 
 Cuando un NAT público cubre la subnet, Google activa Private Google Access automáticamente. Sin NAT, hay que activarlo a mano.
 
+![Subnet](../../../gcp/01-highly-available-web/images/step-1-subnet.png)
+
 ### 2. Cloud NAT
 
 Network services > Cloud NAT > Create.
 
 - Tipo **Public**, red `vpc-tienda`, región `us-east1`
 - Crear un Cloud Router nuevo ahí mismo
+
+![Gateway de Cloud NAT](../../../gcp/01-highly-available-web/images/step-2-nat.png)
 
 ### 3. Firewall
 
@@ -50,6 +56,8 @@ VPC network > Firewall > Create firewall rule. Ambas reglas: red `vpc-tienda`, I
 | --- | --- | --- |
 | SSH desde IAP | `35.235.240.0/20` | TCP 22 |
 | HTTP desde el LB y los health checks | `130.211.0.0/22` y `35.191.0.0/16` | TCP 80 |
+
+![Reglas de firewall](../../../gcp/01-highly-available-web/images/step-3-firewall.png)
 
 ### 4. Bucket
 
@@ -67,6 +75,8 @@ Cloud Storage > Buckets > Create, en `us-east1`.
 
 1. IAM & Admin > Service Accounts > Create, **sin rol** a nivel de proyecto.
 2. En el bucket: Permissions > Grant access, con el email de la cuenta y el rol **Storage Object Viewer**.
+
+![Permisos del bucket](../../../gcp/01-highly-available-web/images/step-5-bucket-permissions.png)
 
 ### 6. Instance template
 
@@ -97,6 +107,10 @@ Compute Engine > Instance groups > New managed instance group (stateless).
 
 Antes de seguir, entrar por SSH a una VM y probar `curl localhost`.
 
+![VMs sin IP externa](../../../gcp/01-highly-available-web/images/step-7-vms.png)
+
+![Grupo con autohealing](../../../gcp/01-highly-available-web/images/step-7-mig-autohealing.png)
+
 ### 8. Load balancer
 
 Network services > Load balancing > Application Load Balancer, público y global.
@@ -108,9 +122,11 @@ Network services > Load balancing > Application Load Balancer, público y global
 
 El estado puede tardar varios minutos en pasar a healthy.
 
+![Load balancer con 2 de 2 healthy](../../../gcp/01-highly-available-web/images/step-8-load-balancer.png)
+
 ## Lo mismo por CLI
 
-Se ejecuta en Cloud Shell, bloque por bloque. Si la sesión se cierra, hay que repetir las variables. Estos comandos son el equivalente de los pasos por GUI y aún no se han ejecutado completos.
+Se ejecuta en Cloud Shell, bloque por bloque. Si la sesión se cierra, hay que repetir las variables. Son los mismos comandos de `deploy.sh`, probado en Google Cloud.
 
 ### Variables y APIs
 
