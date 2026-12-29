@@ -2,7 +2,7 @@
 
 [English](../README.md) | **Español**
 
-Laboratorios que construyo, pruebo y documento en mi camino de network engineer a cloud engineer. Cada práctica explica qué se construyó, por qué, qué falló y cómo se borra.
+Arquitecturas de cloud y redes que construyo, pruebo y documento.
 
 ## Google Cloud
 
