@@ -9,10 +9,11 @@ Arquitecturas de cloud y redes que construyo, pruebo y documento.
 | # | Práctica | Temas |
 |---|---|---|
 | 01 | [Web privada con alta disponibilidad](gcp/01-web-alta-disponibilidad/) | VPC, Cloud NAT, firewall, IAP, IAM, Cloud Storage, MIG, load balancer |
+| 02 | [Red multicloud con AWS por HA VPN](gcp/02-vpn-multicloud-aws/) | HA VPN, Cloud Router, BGP, IPsec, AWS Site-to-Site VPN, failover |
 
 ## AWS
 
-Próximamente.
+Ver la [práctica 02](gcp/02-vpn-multicloud-aws/), que conecta AWS y Google Cloud.
 
 ## Networking
 
